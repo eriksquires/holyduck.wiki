@@ -22,3 +22,6 @@ A large part of my own ignorance in this space has to do with not knowing what o
 
 ## Results
 I won't say we wouldn't be happy with a future plugin API that was truly fair and not designed for a particular DB engine, but for now with some sleight of hand, judo and leveraging the center of gravity we've pulled off something I am really happy with:  DuckDB inside MariaDB with full support of mixed table joins and a performance envelope that absolutely does not suck.
+
+## Future Direction
+Honestly this project has matured to the point where I could use it as-is and perhaps others can too.  There are no high priority issues to overcome and as far as I know I remain the only real user. As interest and bugs evolve we'll return to this project! 
