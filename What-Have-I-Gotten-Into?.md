@@ -1,4 +1,6 @@
-Welcome to the holyduck wiki!
+Welcome to the HolyDuck wiki!
+
+**HolyDuck is a MariaDB storage engine that allows DuckDB and InnoDB tables to coexist and be joined transparently.**
 
 HolyDuck is my first  significant Open Source Software contribution.  In some ways it's a project to solve very personal problems.  As a Capacity Planner and Data Scientist I need DuckDB inside MariaDB playing nicely with InnoDB tables.  When I first started working with actual code I was kind of resigned to the project falling apart in my hands, like ice cream.  From installing prerequisites to correctly building HolyDuck, each minor fumble I was sure was the end of the project for me.  
 
@@ -21,7 +23,12 @@ It was really hard not to stare at the MariaDB source code and not want to fork 
 A large part of my own ignorance in this space has to do with not knowing what other project around DuckDB and MariaDB had gained momentum recently. This project started when it did exactly because of current challenges I'm having.  Coincidentally, AliSQL integrated DuckDB in late 2025 and other projects derived from it have also started in the couple of months preceding HolyDuck.  For whatever clumsiness I had using searches and AI prompts I didn't see any of them until I was done, therefore this project is pretty clean slate. No repos besides MariaDB and DuckDB were referenced. 
 
 ## Results
-I won't say we wouldn't be happy with a future plugin API that was truly fair and not designed for a particular DB engine, but for now with some sleight of hand, judo and leveraging the center of gravity we've pulled off something I am really happy with:  DuckDB inside MariaDB with full support of mixed table joins and a performance envelope that absolutely does not suck.
+I won't say we wouldn't be happy with a future plugin API that was truly fair and not designed for a particular DB engine, but for now with some sleight of hand, judo and leveraging the center of gravity we've pulled off something I am really happy with:  
+
+Highlights: 
+- A self-contained plugin without forking MariaDB or DuckDB
+- Successfully passes entire TPC-H benchmark suite regardless of where tables are
+- A performance envelope as good as DuckDB in many cases which then degrades gracefully as tables are moved to InnoDB
 
 ## Future Direction
-Honestly this project has matured to the point where I could use it as-is and perhaps others can too.  There are no high priority issues to overcome and as far as I know I remain the only real user. As interest and bugs evolve we'll return to this project! 
+Honestly this project has matured to the point where I could use it as-is and perhaps others can too. As interest and bugs evolve we'll return to this project! 
